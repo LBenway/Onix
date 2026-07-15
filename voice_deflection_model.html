@@ -1,0 +1,412 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+.vdm-root {
+  --bg: #10161C;
+  --panel: #1A222B;
+  --panel-2: #212B36;
+  --line: #2B3742;
+  --text: #E7ECEF;
+  --text-dim: #8FA1AD;
+  --teal: #4FD1C5;
+  --amber: #F2A65A;
+  --red: #E5595E;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  border-radius: 14px;
+  padding: 28px 28px 32px;
+  max-width: 980px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.vdm-root * { box-sizing: border-box; }
+
+.vdm-head { margin-bottom: 22px; }
+.vdm-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+.vdm-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+.vdm-sub {
+  font-size: 13.5px;
+  color: var(--text-dim);
+  max-width: 640px;
+  line-height: 1.5;
+}
+
+.vdm-scenarios {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0 22px;
+  flex-wrap: wrap;
+}
+.vdm-scen-btn {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.vdm-scen-btn:hover { border-color: var(--teal); color: var(--text); }
+.vdm-scen-btn.active {
+  background: rgba(79,209,197,0.1);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.vdm-meter-wrap {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 22px;
+}
+.vdm-meter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+.vdm-meter-label { font-size: 12.5px; color: var(--text-dim); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.vdm-meter-value { font-family: var(--font-mono); font-size: 30px; font-weight: 700; }
+.vdm-meter-target { font-family: var(--font-mono); font-size: 13px; color: var(--text-dim); }
+
+.vdm-track {
+  position: relative;
+  height: 26px;
+  background: var(--panel-2);
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.vdm-fill {
+  height: 100%;
+  border-radius: 13px 0 0 13px;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.vdm-target-mark {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: #fff;
+  opacity: 0.55;
+}
+.vdm-target-mark::after {
+  content: 'Target: 50%';
+  position: absolute;
+  top: -18px;
+  right: -6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.vdm-gap-line {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+.vdm-gap-line b { color: var(--text); }
+
+.vdm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+@media (max-width: 760px) { .vdm-grid { grid-template-columns: 1fr; } }
+
+.vdm-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 16px 14px;
+}
+.vdm-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.vdm-card-name { font-family: var(--font-display); font-weight: 700; font-size: 14.5px; }
+.vdm-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.vdm-badge.crit { background: rgba(229,89,94,0.15); color: var(--red); }
+.vdm-badge.warn { background: rgba(242,166,90,0.15); color: var(--amber); }
+.vdm-badge.ok { background: rgba(79,209,197,0.15); color: var(--teal); }
+
+.vdm-row { margin-bottom: 12px; }
+.vdm-row-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  margin-bottom: 5px;
+  font-family: var(--font-mono);
+}
+.vdm-row-label span:last-child { color: var(--text); }
+.vdm-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  outline: none;
+}
+.vdm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--teal);
+  cursor: pointer;
+  border: 2px solid var(--bg);
+}
+.vdm-slider::-moz-range-thumb {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--teal);
+  cursor: pointer;
+  border: 2px solid var(--bg);
+}
+.vdm-card-foot {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  display: flex;
+  justify-content: space-between;
+}
+.vdm-card-foot b { color: var(--text); }
+
+.vdm-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.vdm-total-row input {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 5px 8px;
+  width: 130px;
+  text-align: right;
+}
+
+.vdm-footnote {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.vdm-footnote b { color: var(--text); }
+</style>
+
+<div class="vdm-root">
+  <div class="vdm-head">
+    <div class="vdm-eyebrow">Wonder CCaaS · Voice-Only Scope</div>
+    <div class="vdm-title">Deflection feasibility model</div>
+    <div class="vdm-sub">Chat and mobile are out of scope — all deflection now has to happen inside voice. Adjust each queue's volume share and its achievable voice-only deflection rate to see what blended rate is realistic against the 50% target.</div>
+  </div>
+
+  <div class="vdm-scenarios">
+    <button class="vdm-scen-btn" data-scenario="current">Current state</button>
+    <button class="vdm-scen-btn" data-scenario="conservative">Conservative voice-only</button>
+    <button class="vdm-scen-btn active" data-scenario="moderate">Moderate voice-only</button>
+    <button class="vdm-scen-btn" data-scenario="aggressive">Aggressive voice-only</button>
+  </div>
+
+  <div class="vdm-total-row">
+    <span>Annual call volume (all queues)</span>
+    <input type="text" id="vdm-total-calls" value="4302669" />
+  </div>
+
+  <div class="vdm-grid" id="vdm-cards"></div>
+
+  <div class="vdm-meter-wrap">
+    <div class="vdm-meter-top">
+      <div class="vdm-meter-label">Blended deflection rate</div>
+      <div class="vdm-meter-value" id="vdm-blended-value">--%</div>
+    </div>
+    <div class="vdm-track">
+      <div class="vdm-fill" id="vdm-fill"></div>
+      <div class="vdm-target-mark" style="left: 50%;"></div>
+    </div>
+    <div class="vdm-gap-line" id="vdm-gap-line"></div>
+  </div>
+
+  <div class="vdm-footnote">
+    <b>Reading this:</b> the sliders are illustrative starting points, not a forecast — set them to whatever your team believes is achievable and the model updates live. Grubhub's queues start from a much lower base (Customer Care ~6.3%, Driver Care ~2.1%), so hitting 50% blended now depends almost entirely on how far voice-only automation can move those two queues, since Blue Apron alone can't carry the average. Voice bots typically contain a narrower set of intents than chat bots did in the original multi-channel plan, so treat any queue target above ~35–40% as an aggressive assumption worth stress-testing with real intent data.
+  </div>
+</div>
+
+<script>
+(function() {
+  const queues = [
+    { id: 'ba', name: 'Blue Apron', current: 42.0, share: 42, scenarios: { current: 42.0, conservative: 44, moderate: 48, aggressive: 55 } },
+    { id: 'ghcc', name: 'Grubhub · Customer Care', current: 6.3, share: 38, scenarios: { current: 6.3, conservative: 15, moderate: 25, aggressive: 38 } },
+    { id: 'ghdc', name: 'Grubhub · Driver Care', current: 2.1, share: 20, scenarios: { current: 2.1, conservative: 8, moderate: 15, aggressive: 24 } },
+  ];
+
+  const cardsEl = document.getElementById('vdm-cards');
+  const totalInput = document.getElementById('vdm-total-calls');
+
+  function badgeClass(rate) {
+    if (rate < 15) return 'crit';
+    if (rate < 35) return 'warn';
+    return 'ok';
+  }
+  function badgeLabel(rate) {
+    if (rate < 15) return 'Critical';
+    if (rate < 35) return 'At risk';
+    return 'On track';
+  }
+
+  function renderCards() {
+    cardsEl.innerHTML = queues.map(q => `
+      <div class="vdm-card" data-id="${q.id}">
+        <div class="vdm-card-head">
+          <div class="vdm-card-name">${q.name}</div>
+          <div class="vdm-badge ${badgeClass(q.share > 0 ? currentTarget(q) : 0)}" id="badge-${q.id}">${badgeLabel(currentTarget(q))}</div>
+        </div>
+        <div class="vdm-row">
+          <div class="vdm-row-label"><span>Volume share of total calls</span><span id="share-val-${q.id}">${q.share}%</span></div>
+          <input type="range" class="vdm-slider" id="share-${q.id}" min="0" max="100" step="1" value="${q.share}">
+        </div>
+        <div class="vdm-row">
+          <div class="vdm-row-label"><span>Target voice-only deflection</span><span id="target-val-${q.id}">${currentTarget(q)}%</span></div>
+          <input type="range" class="vdm-slider" id="target-${q.id}" min="0" max="70" step="0.5" value="${currentTarget(q)}">
+        </div>
+        <div class="vdm-card-foot">
+          <span>Baseline: <b>${q.current}%</b></span>
+          <span id="calls-${q.id}">-- calls</span>
+        </div>
+      </div>
+    `).join('');
+
+    queues.forEach(q => {
+      document.getElementById('share-' + q.id).addEventListener('input', e => {
+        q.share = parseFloat(e.target.value);
+        document.getElementById('share-val-' + q.id).textContent = q.share + '%';
+        recalc();
+      });
+      document.getElementById('target-' + q.id).addEventListener('input', e => {
+        q.target = parseFloat(e.target.value);
+        document.getElementById('target-val-' + q.id).textContent = q.target + '%';
+        document.getElementById('badge-' + q.id).className = 'vdm-badge ' + badgeClass(q.target);
+        document.getElementById('badge-' + q.id).textContent = badgeLabel(q.target);
+        recalc();
+      });
+    });
+  }
+
+  function currentTarget(q) {
+    return q.target !== undefined ? q.target : q.scenarios.moderate;
+  }
+
+  function applyScenario(name) {
+    queues.forEach(q => {
+      q.target = q.scenarios[name];
+      const slider = document.getElementById('target-' + q.id);
+      if (slider) slider.value = q.target;
+      const label = document.getElementById('target-val-' + q.id);
+      if (label) label.textContent = q.target + '%';
+      const badge = document.getElementById('badge-' + q.id);
+      if (badge) {
+        badge.className = 'vdm-badge ' + badgeClass(q.target);
+        badge.textContent = badgeLabel(q.target);
+      }
+    });
+    recalc();
+  }
+
+  function recalc() {
+    const total = parseFloat(totalInput.value.replace(/,/g, '')) || 0;
+    let totalDeflected = 0;
+    let totalShare = 0;
+    queues.forEach(q => {
+      const calls = total * (q.share / 100);
+      const deflected = calls * (currentTarget(q) / 100);
+      totalDeflected += deflected;
+      totalShare += q.share;
+      const callsEl = document.getElementById('calls-' + q.id);
+      if (callsEl) callsEl.textContent = Math.round(deflected).toLocaleString() + ' / ' + Math.round(calls).toLocaleString() + ' deflected';
+    });
+    const blendedRate = total > 0 ? (totalDeflected / total) * 100 : 0;
+    const fill = document.getElementById('vdm-fill');
+    const valueEl = document.getElementById('vdm-blended-value');
+    const gapEl = document.getElementById('vdm-gap-line');
+
+    valueEl.textContent = blendedRate.toFixed(1) + '%';
+    fill.style.width = Math.min(blendedRate, 100) + '%';
+    fill.style.background = blendedRate >= 50 ? 'var(--teal)' : (blendedRate >= 35 ? 'var(--amber)' : 'var(--red)');
+    valueEl.style.color = blendedRate >= 50 ? 'var(--teal)' : (blendedRate >= 35 ? 'var(--amber)' : 'var(--red)');
+
+    const gapCalls = Math.round((0.5 - blendedRate / 100) * total);
+    if (blendedRate >= 50) {
+      gapEl.innerHTML = `Exceeds target by <b>${(blendedRate - 50).toFixed(1)} pts</b> — roughly <b>${Math.abs(gapCalls).toLocaleString()}</b> more calls deflected than the 50% goal requires.`;
+    } else {
+      gapEl.innerHTML = `<b>${(50 - blendedRate).toFixed(1)} points short</b> of the 50% target — about <b>${gapCalls.toLocaleString()}</b> additional calls would need to be deflected annually to close the gap.`;
+    }
+
+    if (Math.abs(totalShare - 100) > 0.5) {
+      gapEl.innerHTML += ` <span style="color: var(--red);">Volume shares total ${totalShare.toFixed(0)}%, not 100 — adjust sliders to match your real mix.</span>`;
+    }
+  }
+
+  document.querySelectorAll('.vdm-scen-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.vdm-scen-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyScenario(btn.dataset.scenario);
+    });
+  });
+
+  totalInput.addEventListener('input', recalc);
+
+  renderCards();
+  applyScenario('moderate');
+})();
+</script>
